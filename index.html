@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projeto Integrador 4 – Universidade Federal de Itajubá</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav aria-label="Principal">
+  <div class="container nav-inner">
+  <div class="brand"><img src="imagens/logo-unifei.png" alt=""><span>Universidade Federal de Itajubá<small>UNIFEI</small></span></div>
+  <div class="nav-links"><a href="#inicio">Início</a><a href="#mecanica">Mecânica</a><a href="#edo">Equações diferenciais ordinárias</a><a href="#resultados">Resultados</a><a href="#fixacao">Fixação</a><a href="#sobre">Sobre o projeto</a></div>
+  </div>
+</nav>
+
+<main class="container wrap">
+
+<section class="page" id="inicio">
+  <div class="hero-area">
+  <div class="banner">
+    <svg class="art" viewBox="0 0 1000 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#4f86b8" stroke-opacity=".16"/></pattern></defs>
+      <rect width="1000" height="340" fill="url(#g)"/>
+      <g fill="none" stroke="#6ea3d6" stroke-opacity=".45" stroke-width="1.5">
+        <path d="M0 270Q62 190 125 270T250 270T375 270T500 270T625 270T750 270T875 270T1000 270"/>
+        <path d="M0 270Q62 230 125 270T250 270T375 270T500 270T625 270T750 270T875 270T1000 270" stroke-opacity=".25"/>
+        <path d="M30 40H170V90H250M30 70H110V130H190M80 130V200H20"/>
+        <path d="M760 40H880V80H970M800 60V120H940M900 120V170"/>
+        <path d="M905 40C935 110 935 230 905 300"/>
+        <path d="M890 40H920M890 300H920"/>
+      </g>
+      <g fill="#E63946"><circle cx="250" cy="90" r="4"/><circle cx="190" cy="130" r="4"/><circle cx="20" cy="200" r="4"/><circle cx="970" cy="80" r="4"/><circle cx="940" cy="120" r="4"/><circle cx="900" cy="170" r="4"/></g>
+      <g fill="#6ea3d6" fill-opacity=".4" font-family="Georgia,serif" font-style="italic">
+        <text x="60" y="190" font-size="34">π</text><text x="150" y="225" font-size="26">λ</text>
+        <text x="760" y="215" font-size="30">∑</text><text x="820" y="170" font-size="34">∫</text>
+        <text x="300" y="310" font-size="18">y″ + λ²y = 0</text><text x="640" y="310" font-size="18">P = k²π²EI / L²</text>
+        <text x="40" y="310" font-size="18">EI</text><text x="480" y="40" font-size="18">sen(kπx/L)</text>
+      </g>
+    </svg>
+    <div>
+      <p class="tag">Projeto Integrador 4 – 2026/2</p>
+      <h1>PI 4</h1><div class="bar"></div>
+      <p class="lead">Ciências Mecânicas, Equações Diferenciais Ordinárias, Ciências dos Materiais e Desenvolvimento Web</p>
+    </div>
+  </div>
+  <div class="card identity-card"><div class="grid identity-grid">
+    <div class="id"><div class="ico">UN</div><h3>UNIFEI</h3><p>Universidade Federal de Itajubá</p></div>
+    <div class="id"><div class="ico">BC</div><h3>BCTEC 019</h3><p>Computação em Nuvem e Desenvolvimento Web</p></div>
+    <div class="id"><div class="ico">P4</div><h3>PI4 – 2026/2</h3><p>Integração entre Mecânica e Equações Diferenciais</p></div>
+    <div class="id"><div class="ico">G1</div><h3>Grupo 1</h3><p>Trabalho colaborativo e multidisciplinar</p></div>
+  </div></div>
+  </div>
+  <div class="card about-card"><h2>Sobre o projeto</h2>
+    <p>Nosso grupo analisou um ensaio de tração do aço ASTM A36, montou uma treliça e calculou os esforços nas barras. Na etapa de EDO, modelamos a deflexão lateral de uma coluna e obtivemos a carga crítica de Euler. Desenvolvemos este trabalho no Projeto Integrador 4, com o professor Fischer Ferreira.</p>
+  </div>
+</section>
+
+<div class="reading-layout">
+<aside class="reading-index" aria-labelledby="indice-titulo">
+  <h2 id="indice-titulo">Índice</h2>
+  <ol>
+    <li>1º dia — 23/11/2026
+      <ol>
+        <li><a href="#materiais-aplicacao">Parte 1: escolha de materiais</a></li>
+        <li><a href="#ensaio">Parte 2: ensaio de tração — etapa 1</a></li>
+      </ol>
+    </li>
+    <li>2º dia — 24/11/2026
+      <ol>
+        <li><a href="#curva-tracao">Parte 1: análise da curva tensão × deformação</a></li>
+      </ol>
+    </li>
+    <li>3º dia — 25/11/2026
+      <ol>
+        <li><a href="#trelica">Parte 1: montagem e geometria da treliça</a></li>
+        <li><a href="#metodo-nos">Parte 2: memorial de cálculo</a></li>
+      </ol>
+    </li>
+    <li>4º dia — 26/11/2026
+      <ol>
+        <li><a href="#flambagem">Parte 1: flambagem e carga crítica</a></li>
+      </ol>
+    </li>
+    <li><a href="#edo">Equação da deflexão e condições de contorno</a></li>
+    <li><a href="#modos">Modos de flambagem</a></li>
+    <li><a href="#resultados">Resultados e interpretação</a></li>
+    <li><a href="#fixacao">Exercícios de fixação</a></li>
+  </ol>
+</aside>
+<div class="reading-content">
+<section class="page" id="mecanica">
+  <article class="card lesson" id="ensaio">
+    <h2>Ensaio de tração do aço ASTM A36</h2>
+    <p>No laboratório virtual Algetec, registramos a pressão no pistão e o alongamento do corpo de prova à medida que a carga aumentava. Com esses dados, calculamos a tensão e a deformação de engenharia.</p>
+    <table class="data-table"><thead><tr><th scope="col">Medida</th><th scope="col">Inicial</th><th scope="col">Após a ruptura</th></tr></thead>
+    <tbody><tr><th scope="row">Comprimento</th><td>36,55 mm</td><td>41,75 mm</td></tr><tr><th scope="row">Diâmetro</th><td>5,50 mm</td><td>3,45 mm</td></tr></tbody></table>
+    <p>A área inicial do corpo de prova era 23,758 mm² e a área do pistão era 6,5 cm². Medimos uma diferença de 5,20 mm entre os comprimentos antes e após a ruptura, equivalente a um alongamento de 14,23%. Calculamos uma redução de área de 60,65% com base nos diâmetros.</p>
+    <div class="formula">F = p A<sub>pistão</sub> · 9,80665 &nbsp; | &nbsp; σ = F/A₀ &nbsp; | &nbsp; ε = ΔL/L₀</div>
+    <div class="calculator-list">
+      <div class="calculator"><h4>Calcular força a partir da pressão</h4><form data-calc="force"><div class="calculator-fields">
+        <label class="calculator-field">Pressão<span class="calculator-control"><input type="number" data-key="pressure" value="12.5" step="any" required><select aria-label="Unidade da pressão"><option value="1">Pa</option><option value="1000">kPa</option><option value="1000000">MPa</option><option value="1000000000">GPa</option><option value="98066.5" selected>kgf/cm²</option></select></span></label>
+        <label class="calculator-field">Área do pistão<span class="calculator-control"><input type="number" data-key="area" value="6.5" step="any" required><select aria-label="Unidade da área"><option value="1">m²</option><option value="0.0001" selected>cm²</option><option value="0.000001">mm²</option></select></span></label>
+      </div><div class="calculator-actions"><button type="button" aria-label="Calcular">=</button><label class="calculator-output-unit">Unidade do resultado<select data-output-unit aria-label="Unidade do resultado"><option value="1" selected>N</option><option value="1000">kN</option><option value="1000000">MN</option></select></label></div><div class="calculator-result-card"><output class="calculator-result" aria-label="Valor calculado" aria-live="polite"></output></div></form></div>
+      <div class="calculator"><h4>Calcular tensão</h4><form data-calc="stress"><div class="calculator-fields">
+        <label class="calculator-field">Força<span class="calculator-control"><input type="number" data-key="force" value="796.79" step="any" required><select aria-label="Unidade da força"><option value="1" selected>N</option><option value="1000">kN</option><option value="1000000">MN</option></select></span></label>
+        <label class="calculator-field">Área inicial<span class="calculator-control"><input type="number" data-key="area" value="23.758" step="any" required><select aria-label="Unidade da área"><option value="1">m²</option><option value="0.0001">cm²</option><option value="0.000001" selected>mm²</option></select></span></label>
+      </div><div class="calculator-actions"><button type="button" aria-label="Calcular">=</button><label class="calculator-output-unit">Unidade do resultado<select data-output-unit aria-label="Unidade do resultado"><option value="1">Pa</option><option value="1000">kPa</option><option value="1000000" selected>MPa</option><option value="1000000000">GPa</option></select></label></div><div class="calculator-result-card"><output class="calculator-result" aria-label="Valor calculado" aria-live="polite"></output></div></form></div>
+      <div class="calculator"><h4>Calcular deformação</h4><form data-calc="strain"><div class="calculator-fields">
+        <label class="calculator-field">Alongamento<span class="calculator-control"><input type="number" data-key="delta" value="0.433" step="any" required><select aria-label="Unidade do alongamento"><option value="1">m</option><option value="0.01">cm</option><option value="0.001" selected>mm</option></select></span></label>
+        <label class="calculator-field">Comprimento inicial<span class="calculator-control"><input type="number" data-key="length" value="36.55" step="any" required><select aria-label="Unidade do comprimento"><option value="1">m</option><option value="0.01">cm</option><option value="0.001" selected>mm</option></select></span></label>
+      </div><div class="calculator-actions"><button type="button" aria-label="Calcular">=</button><label class="calculator-output-unit">Unidade do resultado<select data-output-unit aria-label="Unidade do resultado"><option value="1">m/m</option><option value="0.01" selected>%</option></select></label></div><div class="calculator-result-card"><output class="calculator-result" aria-label="Valor calculado" aria-live="polite"></output></div></form></div>
+    </div>
+    <p>Com p em kgf/cm² e a área do pistão em cm², o fator 9,80665 converte a força de kgf para N. A divisão de F em N pela área inicial A₀ em mm² dá a tensão em MPa.</p>
+    <figure id="curva-tracao">
+      <img class="lab-figure" src="imagens/tensao-deformacao.jpeg" width="974" height="502" loading="lazy" alt="Gráfico experimental de tensão em MPa por deformação em mm/mm. Após o trecho inicial destacado em vermelho, os pontos atingem um máximo próximo de 406 MPa e caem até cerca de 338 MPa.">
+      <figcaption>Curva que obtivemos no ensaio. A reta vermelha indica o trecho que usamos para estimar o módulo de elasticidade.</figcaption>
+    </figure>
+    <p>Registramos <strong>E = 250 ± 20 GPa</strong>, limite de proporcionalidade de <strong>228,17 MPa</strong> e resistência ao escoamento de <strong>255,01 MPa</strong>. A maior tensão que medimos foi de aproximadamente <strong>405,6 MPa</strong>. Nossa última leitura preenchida foi de cerca de 338,2 MPa. A tabela não identifica explicitamente essa leitura como o instante de ruptura.</p>
+    <details class="lab-details"><summary>Ver as 40 leituras e os valores calculados</summary>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Leituras do ensaio de tração"><table class="data-table"><thead><tr><th scope="col">Leitura</th><th scope="col">ΔL (mm)</th><th scope="col">p (kgf/cm²)</th><th scope="col">F (kgf)</th><th scope="col">F (N)</th><th scope="col">σ (MPa)</th><th scope="col">ε (mm/mm)</th></tr></thead><tbody>
+      <tr><td>1</td><td>0,433</td><td>12,5</td><td>81,25</td><td>796,79</td><td>33,537</td><td>0,011847</td></tr>
+      <tr><td>2</td><td>0,435</td><td>25,0</td><td>162,50</td><td>1.593,58</td><td>67,075</td><td>0,011902</td></tr>
+      <tr><td>3</td><td>0,440</td><td>37,5</td><td>243,75</td><td>2.390,37</td><td>100,612</td><td>0,012038</td></tr>
+      <tr><td>4</td><td>0,442</td><td>50,0</td><td>325,00</td><td>3.187,16</td><td>134,149</td><td>0,012093</td></tr>
+      <tr><td>5</td><td>0,449</td><td>64,5</td><td>419,25</td><td>4.111,44</td><td>173,053</td><td>0,012285</td></tr>
+      <tr><td>6</td><td>0,450</td><td>72,0</td><td>468,00</td><td>4.589,51</td><td>193,175</td><td>0,012312</td></tr>
+      <tr><td>7</td><td>0,455</td><td>78,5</td><td>510,25</td><td>5.003,84</td><td>210,615</td><td>0,012449</td></tr>
+      <tr><td>8</td><td>0,459</td><td>85,0</td><td>552,50</td><td>5.418,17</td><td>228,054</td><td>0,012558</td></tr>
+      <tr><td>9</td><td>0,462</td><td>90,0</td><td>585,00</td><td>5.736,89</td><td>241,469</td><td>0,012640</td></tr>
+      <tr><td>10</td><td>0,468</td><td>95,0</td><td>617,50</td><td>6.055,61</td><td>254,884</td><td>0,012804</td></tr>
+      <tr><td>11</td><td>0,470</td><td>96,0</td><td>624,00</td><td>6.119,35</td><td>257,567</td><td>0,012859</td></tr>
+      <tr><td>12</td><td>0,612</td><td>94,9</td><td>616,85</td><td>6.049,23</td><td>254,616</td><td>0,016744</td></tr>
+      <tr><td>13</td><td>0,795</td><td>97,0</td><td>630,50</td><td>6.183,09</td><td>260,250</td><td>0,021751</td></tr>
+      <tr><td>14</td><td>0,978</td><td>114,0</td><td>741,00</td><td>7.266,73</td><td>305,861</td><td>0,026758</td></tr>
+      <tr><td>15</td><td>1,160</td><td>128,5</td><td>835,25</td><td>8.191,00</td><td>344,764</td><td>0,031737</td></tr>
+      <tr><td>16</td><td>1,338</td><td>136,5</td><td>887,25</td><td>8.700,95</td><td>366,228</td><td>0,036607</td></tr>
+      <tr><td>17</td><td>1,520</td><td>142,0</td><td>923,00</td><td>9.051,54</td><td>380,984</td><td>0,041587</td></tr>
+      <tr><td>18</td><td>1,702</td><td>144,7</td><td>940,55</td><td>9.223,64</td><td>388,228</td><td>0,046566</td></tr>
+      <tr><td>19</td><td>1,887</td><td>146,8</td><td>954,20</td><td>9.357,51</td><td>393,863</td><td>0,051628</td></tr>
+      <tr><td>20</td><td>2,700</td><td>147,5</td><td>958,75</td><td>9.402,13</td><td>395,741</td><td>0,073871</td></tr>
+      <tr><td>21</td><td>2,245</td><td>149,0</td><td>968,50</td><td>9.497,74</td><td>399,765</td><td>0,061423</td></tr>
+      <tr><td>22</td><td>2,425</td><td>150,0</td><td>975,00</td><td>9.561,48</td><td>402,448</td><td>0,066347</td></tr>
+      <tr><td>23</td><td>2,616</td><td>150,5</td><td>978,25</td><td>9.593,36</td><td>403,790</td><td>0,071573</td></tr>
+      <tr><td>24</td><td>2,796</td><td>150,5</td><td>978,25</td><td>9.593,36</td><td>403,790</td><td>0,076498</td></tr>
+      <tr><td>25</td><td>2,976</td><td>151,0</td><td>981,50</td><td>9.625,23</td><td>405,131</td><td>0,081423</td></tr>
+      <tr><td>26</td><td>3,156</td><td>151,0</td><td>981,50</td><td>9.625,23</td><td>405,131</td><td>0,086347</td></tr>
+      <tr><td>27</td><td>3,336</td><td>151,0</td><td>981,50</td><td>9.625,23</td><td>405,131</td><td>0,091272</td></tr>
+      <tr><td>28</td><td>3,526</td><td>150,8</td><td>980,20</td><td>9.612,48</td><td>404,595</td><td>0,096471</td></tr>
+      <tr><td>29</td><td>3,707</td><td>151,1</td><td>982,15</td><td>9.631,60</td><td>405,400</td><td>0,101423</td></tr>
+      <tr><td>30</td><td>3,887</td><td>149,0</td><td>968,50</td><td>9.497,74</td><td>399,765</td><td>0,106347</td></tr>
+      <tr><td>31</td><td>4,117</td><td>147,0</td><td>955,50</td><td>9.370,25</td><td>394,399</td><td>0,112640</td></tr>
+      <tr><td>32</td><td>4,247</td><td>148,3</td><td>963,95</td><td>9.453,12</td><td>397,887</td><td>0,116197</td></tr>
+      <tr><td>33</td><td>4,437</td><td>146,1</td><td>949,65</td><td>9.312,89</td><td>391,985</td><td>0,121395</td></tr>
+      <tr><td>34</td><td>4,607</td><td>144,0</td><td>936,00</td><td>9.179,02</td><td>386,350</td><td>0,126047</td></tr>
+      <tr><td>35</td><td>4,798</td><td>142,3</td><td>924,95</td><td>9.070,66</td><td>381,789</td><td>0,131272</td></tr>
+      <tr><td>36</td><td>4,978</td><td>139,0</td><td>903,50</td><td>8.860,31</td><td>372,935</td><td>0,136197</td></tr>
+      <tr><td>37</td><td>5,158</td><td>136,1</td><td>884,65</td><td>8.675,45</td><td>365,155</td><td>0,141122</td></tr>
+      <tr><td>38</td><td>5,338</td><td>132,0</td><td>858,00</td><td>8.414,11</td><td>354,154</td><td>0,146047</td></tr>
+      <tr><td>39</td><td>5,518</td><td>128,5</td><td>835,25</td><td>8.191,00</td><td>344,764</td><td>0,150971</td></tr>
+      <tr><td>40</td><td>5,709</td><td>126,0</td><td>819,00</td><td>8.031,65</td><td>338,057</td><td>0,156197</td></tr>
+      </tbody></table></div>
+      <p>Preservamos na tabela os alongamentos e as pressões que anotamos, inclusive o alongamento de 2,700 mm na leitura 20, que destoa da sequência. Recalculamos as demais colunas pelas fórmulas acima, incluindo a força da leitura 32.</p>
+    </details>
+    <h3 id="materiais-aplicacao">Escolha de material por aplicação</h3>
+    <p>Na atividade comparativa, selecionamos um material para cada aplicação com base nos dados dos anexos do roteiro.</p>
+    <div class="table-scroll materials-table-scroll" tabindex="0" role="region" aria-label="Tabela de materiais escolhidos por aplicação">
+    <table class="data-table materials-table"><thead><tr><th scope="col">Aplicação</th><th scope="col">Material escolhido</th><th scope="col">Justificativa</th></tr></thead><tbody>
+      <tr><td>Estrutura externa leve</td><td>Alumínio 6351-T6</td><td>Densidade de 2,71 g/cm³, boa resistência à corrosão e escoamento de 277 MPa.</td></tr>
+      <tr><td>Condução elétrica e dissipação de calor</td><td>Cobre eletrolítico</td><td>Condutividade elétrica de 95–100% IACS e condutividade térmica de 0,94 cal/(cm·s·°C), frente a 40% IACS e 0,37 cal/(cm·s·°C) do alumínio.</td></tr>
+      <tr><td>Componente com alta rigidez</td><td>Aço 1020</td><td>Módulo de 186 GPa e escoamento de 205 a 350 MPa, conforme a condição de processamento indicada no anexo.</td></tr>
+    </tbody></table>
+    </div>
+  </article>
+  <article class="card lesson" id="trelica">
+    <h2>Montagem e cálculo da treliça</h2>
+    <p>Montamos a Estrutura 1, com seis nós e nove barras. O nó A tem um rolete que fornece reação vertical, e o nó F tem um pino que fornece reações horizontal e vertical. Calculamos a carga vertical do memorial, aplicada no nó E, conforme a regra do roteiro.</p>
+    <div class="formula">P = (19 + 24 + 26 + 30) × 100 = 9.900 N</div>
+    <div class="calculator"><h4>Calcular carga da treliça</h4><form data-calc="age-load"><div class="calculator-fields">
+      <label class="calculator-field">Idade 1 (anos)<span class="calculator-control"><input type="number" data-key="age1" value="19" step="any" required></span></label>
+      <label class="calculator-field">Idade 2 (anos)<span class="calculator-control"><input type="number" data-key="age2" value="24" step="any" required></span></label>
+      <label class="calculator-field">Idade 3 (anos)<span class="calculator-control"><input type="number" data-key="age3" value="26" step="any" required></span></label>
+      <label class="calculator-field">Idade 4 (anos)<span class="calculator-control"><input type="number" data-key="age4" value="30" step="any" required></span></label>
+    </div><div class="calculator-actions"><button type="button" aria-label="Calcular">=</button><label class="calculator-output-unit">Unidade do resultado<select data-output-unit aria-label="Unidade do resultado"><option value="1" selected>N</option><option value="1000">kN</option><option value="1000000">MN</option></select></label></div><div class="calculator-result-card"><output class="calculator-result" aria-label="Valor calculado" aria-live="polite"></output></div></form></div>
+    <figure>
+      <img class="lab-figure truss-photo" src="imagens/trelica.jpeg" width="1536" height="2048" loading="lazy" alt="Treliça montada entre duas bancadas, com três massas suspensas no nó E.">
+      <figcaption>Nossa montagem, com massas suspensas no nó E. Adotamos 9.900 N como carga no memorial de cálculo.</figcaption>
+    </figure>
+    <h3>Geometria e reações de apoio</h3>
+    <p>Consideramos painéis com 180 mm de altura e de largura. Assim, as diagonais AB, CD e DF formam 45° com a horizontal e medem cerca de 254 mm. No diagrama, adotamos x positivo para a direita e y positivo para cima.</p>
+    <figure>
+      <svg viewBox="0 0 440 220" role="img" aria-labelledby="trelica-dcl"><title id="trelica-dcl">Diagrama de corpo livre da treliça com reações em A e F e carga vertical descendente em E</title>
+        <path d="M65 160L165 60H265L365 160H65M165 60v100l100-100v100" fill="none" stroke="#1D3B5C" stroke-width="4"/>
+        <path d="M65 148v-44l-5 7m5-7 5 7m295 37v-44l-5 7m5-7 5 7m7 49h39l-7-5m7 5-7 5M265 174v34l-5-7m5 7 5-7" fill="none" stroke="#E63946" stroke-width="2.5"/>
+        <g fill="#142D4C" font-size="15" font-family="system-ui"><text x="47" y="176">A</text><text x="160" y="48">B</text><text x="159" y="182">C</text><text x="260" y="48">D</text><text x="243" y="182">E</text><text x="361" y="182">F</text></g>
+        <g fill="#8F2530" font-size="15" font-family="system-ui"><text x="47" y="96">Aᵧ</text><text x="350" y="96">Fᵧ</text><text x="396" y="148">Fₓ</text><text x="276" y="205">P</text></g>
+      </svg>
+      <figcaption>As reações estão indicadas no sentido positivo adotado. A carga P fica a 360 mm de A e a 180 mm de F.</figcaption>
+    </figure>
+    <p>Como aplicamos uma carga vertical, ΣFₓ = 0 nos dá Fₓ = 0. Ao somarmos os momentos em A, obtemos 0,540 Fᵧ − 0,360 × 9.900 = 0. Assim, calculamos <strong>Fᵧ = 6.600 N</strong>. Pelo equilíbrio vertical, Aᵧ + Fᵧ = 9.900 N, então obtemos <strong>Aᵧ = 3.300 N</strong>.</p>
+    <h3 id="metodo-nos">Método dos nós</h3>
+    <p>Em cada nó aplicamos ΣFₓ = 0 e ΣFᵧ = 0. Assumimos as forças de cada barra saindo do nó. Com essa convenção, valores positivos indicam tração e valores negativos indicam compressão.</p>
+    <details class="lab-details"><summary>Ver as equações de cada nó</summary>
+      <p>Nas expressões, N<sub>AB</sub> representa a força axial da barra AB e c = sen 45° = cos 45° = √2/2.</p>
+      <ul class="joint-equations">
+        <li><strong>A</strong> · ΣFₓ = N<sub>AB</sub>c + N<sub>AC</sub> = 0. ΣFᵧ = 3.300 + N<sub>AB</sub>c = 0.</li>
+        <li><strong>B</strong> · ΣFₓ = −N<sub>AB</sub>c + N<sub>BD</sub> = 0. ΣFᵧ = −N<sub>AB</sub>c − N<sub>BC</sub> = 0.</li>
+        <li><strong>C</strong> · ΣFₓ = −N<sub>AC</sub> + N<sub>CD</sub>c + N<sub>CE</sub> = 0. ΣFᵧ = N<sub>BC</sub> + N<sub>CD</sub>c = 0.</li>
+        <li><strong>F</strong> · ΣFₓ = −N<sub>EF</sub> − N<sub>DF</sub>c = 0. ΣFᵧ = 6.600 + N<sub>DF</sub>c = 0.</li>
+        <li><strong>E</strong> · ΣFₓ = −N<sub>CE</sub> + N<sub>EF</sub> = 0. ΣFᵧ = N<sub>DE</sub> − 9.900 = 0.</li>
+        <li><strong>D</strong> · ΣFₓ = −N<sub>BD</sub> − N<sub>CD</sub>c + N<sub>DF</sub>c = 0. ΣFᵧ = −N<sub>CD</sub>c − N<sub>DE</sub> − N<sub>DF</sub>c = 0.</li>
+      </ul>
+    </details>
+    <table class="data-table"><thead><tr><th scope="col">Barra</th><th scope="col">L (mm)</th><th scope="col">Força (N)</th><th scope="col">Esforço</th></tr></thead><tbody>
+      <tr><th scope="row">AB</th><td>254</td><td>−4.667</td><td>Compressão</td></tr>
+      <tr><th scope="row">AC</th><td>180</td><td>3.300</td><td>Tração</td></tr>
+      <tr><th scope="row">BC</th><td>180</td><td>3.300</td><td>Tração</td></tr>
+      <tr><th scope="row">BD</th><td>180</td><td>−3.300</td><td>Compressão</td></tr>
+      <tr><th scope="row">CD</th><td>254</td><td>−4.667</td><td>Compressão</td></tr>
+      <tr><th scope="row">CE</th><td>180</td><td>6.600</td><td>Tração</td></tr>
+      <tr><th scope="row">DE</th><td>180</td><td>9.900</td><td>Tração</td></tr>
+      <tr><th scope="row">DF</th><td>254</td><td>−9.334</td><td>Compressão</td></tr>
+      <tr><th scope="row">EF</th><td>180</td><td>6.600</td><td>Tração</td></tr>
+    </tbody></table>
+    <h3>Área mínima em tração</h3>
+    <p>Encontramos a maior força de tração no membro DE: 9.900 N. Se as barras tracionadas tiverem a mesma área, esse membro governa nosso cálculo. Usando o limite de proporcionalidade do ASTM A36 como tensão máxima no exercício, obtemos:</p>
+    <div class="formula">A<sub>mín</sub> = 9.900 N / 228,17 MPa ≈ 43,39 mm²</div>
+    <div class="calculator"><h4>Calcular área mínima</h4><form data-calc="min-area"><div class="calculator-fields">
+      <label class="calculator-field">Força de tração<span class="calculator-control"><input type="number" data-key="force" value="9900" step="any" required><select aria-label="Unidade da força"><option value="1" selected>N</option><option value="1000">kN</option><option value="1000000">MN</option></select></span></label>
+      <label class="calculator-field">Tensão máxima<span class="calculator-control"><input type="number" data-key="stress" value="228.17" step="any" required><select aria-label="Unidade da tensão"><option value="1">Pa</option><option value="1000">kPa</option><option value="1000000" selected>MPa</option><option value="1000000000">GPa</option></select></span></label>
+    </div><div class="calculator-actions"><button type="button" aria-label="Calcular">=</button><label class="calculator-output-unit">Unidade do resultado<select data-output-unit aria-label="Unidade do resultado"><option value="1">m²</option><option value="0.0001">cm²</option><option value="0.000001" selected>mm²</option></select></label></div><div class="calculator-result-card"><output class="calculator-result" aria-label="Valor calculado" aria-live="polite"></output></div></form></div>
+  </article>
+  <article class="card lesson" id="flambagem">
+    <h2>Mecânica</h2>
+    <p>Quando uma coluna recebe uma <strong>força de compressão</strong>, ela pode se curvar para o lado e perder estabilidade. Esse fenômeno é chamado de <strong>flambagem</strong>. No modelo de Euler, a carga crítica é a menor força de compressão que admite uma forma lateralmente deformada para a coluna ideal.</p>
+    <figure>
+      <svg viewBox="0 0 420 244" role="img" aria-labelledby="coluna-titulo coluna-desc">
+        <title id="coluna-titulo">Coluna articulada sob compressão</title>
+        <desc id="coluna-desc">Dois apoios, no topo e na base, mantêm as extremidades fixas lateralmente. Uma força comprime a coluna de cima para baixo e a linha vermelha mostra a deflexão lateral.</desc>
+        <path d="M165 54V193" stroke="#51647a" stroke-width="2" stroke-dasharray="5 5"/>
+        <path d="M165 54C231 86 231 161 165 193" fill="none" stroke="#E63946" stroke-width="4"/>
+        <path d="M165 18V43m-7-8 7 8 7-8" fill="none" stroke="#E63946" stroke-width="3"/>
+        <path d="M165 54l-13 13h26zm0 139-13 13h26z" fill="#1D3B5C"/>
+        <path d="M109 54v139m-6-139h12m-12 139h12M165 123h49m-7-5 7 5-7 5" fill="none" stroke="#51647a" stroke-width="2"/>
+        <g fill="#142D4C" font-size="15" font-family="system-ui">
+          <text x="180" y="29">P</text><text x="88" y="128">L</text>
+          <text x="228" y="128">y(x)</text><text x="191" y="58">x = 0</text><text x="191" y="198">x = L</text>
+        </g>
+      </svg>
+      <figcaption>Coluna do modelo. A linha tracejada é o eixo reto de referência e a curva vermelha representa a deflexão lateral ampliada.</figcaption>
+    </figure>
+    <h3>Dados do Grupo 1</h3>
+    <ul>
+      <li><strong>Material:</strong> aço carbono ASTM A36, ensaiado no laboratório virtual Algetec.</li>
+      <li><strong>Ensaio:</strong> módulo de elasticidade E = 250 ± 20 GPa, limite de proporcionalidade de 228,17 MPa e resistência ao escoamento de 255,01 MPa.</li>
+      <li><strong>Geometria:</strong> tubo de diâmetro externo 50 mm, diâmetro interno 42 mm e comprimento L = 650 mm, com guia superior e pino inferior. O modelo permite rotação nas duas extremidades e deslocamento axial no topo.</li>
+    </ul>
+    <h3 id="euler">Cálculo da carga crítica de Euler</h3>
+    <p>Primeiro, calculamos o <strong>momento de inércia da seção</strong>, que depende de como o material está distribuído em torno do eixo. Como a seção é tubular, subtraímos a contribuição da abertura interna. Usamos os raios R = 0,025 m e r = 0,021 m.</p>
+    <div class="formula">I = <span class="frac"><span>π</span><span>4</span></span> (R⁴ − r⁴)</div>
+    <div class="calculator"><h4>Calcular momento de inércia do tubo</h4><form data-calc="inertia"><div class="calculator-fields">
+      <label class="calculator-field">Raio externo<span class="calculator-control"><input type="number" data-key="outer" value="0.025" step="any" required><select aria-label="Unidade do raio"><option value="1" selected>m</option><option value="0.01">cm</option><option value="0.001">mm</option></select></span></label>
+      <label class="calculator-field">Raio interno<span class="calculator-control"><input type="number" data-key="inner" value="0.021" step="any" required><select aria-label="Unidade do raio"><option value="1" selected>m</option><option value="0.01">cm</option><option value="0.001">mm</option></select></span></label>
+    </div><div class="calculator-actions"><button type="button" aria-label="Calcular">=</button><label class="calculator-output-unit">Unidade do resultado<select data-output-unit aria-label="Unidade do resultado"><option value="1" selected>m⁴</option><option value="0.00000001">cm⁴</option><option value="0.000000000001">mm⁴</option></select></label></div><div class="calculator-result-card"><output class="calculator-result" aria-label="Valor calculado" aria-live="polite"></output></div></form></div>
+    <p class="res" id="m-I"></p>
+    <p>Com I calculado, aplicamos a fórmula de Euler à coluna biarticulada, usando E = 250 GPa e L = 0,650 m. Como o comprimento aparece ao quadrado no denominador, concluímos que, se L dobrasse com E e I constantes, a carga crítica cairia para um quarto.</p>
+    <div class="formula">P<sub>cr</sub> = <span class="frac"><span>π² E I</span><span>L²</span></span></div>
+    <div class="calculator"><h4>Calcular carga crítica de Euler</h4><form data-calc="euler"><div class="calculator-fields">
+      <label class="calculator-field">Módulo de elasticidade<span class="calculator-control"><input type="number" data-key="elasticity" value="250" step="any" required><select aria-label="Unidade do módulo de elasticidade"><option value="1">Pa</option><option value="1000">kPa</option><option value="1000000">MPa</option><option value="1000000000" selected>GPa</option></select></span></label>
+      <label class="calculator-field">Momento de inércia<span class="calculator-control"><input type="number" data-key="inertia" value="1.541e-7" step="any" required><select aria-label="Unidade do momento de inércia"><option value="1" selected>m⁴</option><option value="0.00000001">cm⁴</option><option value="0.000000000001">mm⁴</option></select></span></label>
+      <label class="calculator-field">Comprimento<span class="calculator-control"><input type="number" data-key="length" value="0.65" step="any" required><select aria-label="Unidade do comprimento"><option value="1" selected>m</option><option value="0.01">cm</option><option value="0.001">mm</option></select></span></label>
+    </div><div class="calculator-actions"><button type="button" aria-label="Calcular">=</button><label class="calculator-output-unit">Unidade do resultado<select data-output-unit aria-label="Unidade do resultado"><option value="1">N</option><option value="1000" selected>kN</option><option value="1000000">MN</option></select></label></div><div class="calculator-result-card"><output class="calculator-result" aria-label="Valor calculado" aria-live="polite"></output></div></form></div>
+    <p class="res" id="m-P"></p>
+    <p id="m-rng"></p>
+    <p class="note">O memorial manuscrito registra outro valor. Recalculando com os raios em metros, obtemos I ≈ 1,541 × 10⁻⁷ m⁴. A coluna admite rotação nas duas extremidades e tem comprimento efetivo igual a L. Por isso, a primeira carga de Euler é π²EI/L². O fator 4 corresponde ao segundo modo neste modelo.</p>
+  </article>
+</section>
+
+<section class="page" id="edo">
+  <article class="card lesson">
+    <h2>Equação da deflexão</h2>
+    <p>A função <strong>y(x)</strong> indica quanto a coluna se desloca lateralmente na posição x, medida ao longo do eixo. Quando a coluna está curvada, a força axial P tem um braço de alavanca igual a y(x). Isso gera o momento fletor M(x) = −P y(x), conforme a convenção de sinais adotada.</p>
+    <div class="formula">EI <span class="frac"><span>d²y</span><span>dx²</span></span> = −P y(x)</div>
+    <div class="calculator"><h4>Calcular curvatura</h4><form data-calc="curvature"><div class="calculator-fields">
+      <label class="calculator-field">Módulo de elasticidade<span class="calculator-control"><input type="number" data-key="elasticity" value="250" step="any" required><select aria-label="Unidade do módulo de elasticidade"><option value="1">Pa</option><option value="1000">kPa</option><option value="1000000">MPa</option><option value="1000000000" selected>GPa</option></select></span></label>
+      <label class="calculator-field">Momento de inércia<span class="calculator-control"><input type="number" data-key="inertia" value="1.541e-7" step="any" required><select aria-label="Unidade do momento de inércia"><option value="1" selected>m⁴</option><option value="0.00000001">cm⁴</option><option value="0.000000000001">mm⁴</option></select></span></label>
+      <label class="calculator-field">Força de compressão<span class="calculator-control"><input type="number" data-key="force" value="899.9" step="any" required><select aria-label="Unidade da força"><option value="1">N</option><option value="1000" selected>kN</option><option value="1000000">MN</option></select></span></label>
+      <label class="calculator-field">Deflexão lateral<span class="calculator-control"><input type="number" data-key="deflection" value="10" step="any" required><select aria-label="Unidade da deflexão"><option value="1">m</option><option value="0.01">cm</option><option value="0.001" selected>mm</option></select></span></label>
+    </div><div class="calculator-actions"><button type="button" aria-label="Calcular">=</button><label class="calculator-output-unit">Unidade do resultado<select data-output-unit aria-label="Unidade do resultado"><option value="1" selected>m⁻¹</option><option value="100">cm⁻¹</option><option value="1000">mm⁻¹</option></select></label></div><div class="calculator-result-card"><output class="calculator-result" aria-label="Valor calculado" aria-live="polite"></output></div></form></div>
+    <h3>Solução geral</h3>
+    <p>Dividimos a equação por EI e escrevemos λ² = P/(EI). Chegamos a y″ + λ²y = 0. Ao testar y = e<sup>mx</sup>, obtemos m² + λ² = 0, cujas raízes são m = ±iλ. Por isso, a solução geral combina seno e cosseno.</p>
+    <div class="formula">y(x) = C₁ cos(λx) + C₂ sen(λx)</div>
+    <div class="calculator"><h4>Calcular deflexão</h4><form data-calc="deflection"><div class="calculator-fields">
+      <label class="calculator-field">Primeira constante de integração<span class="calculator-control"><input type="number" data-key="c1" value="10" step="any" required><select aria-label="Unidade da constante"><option value="1">m</option><option value="0.01">cm</option><option value="0.001" selected>mm</option></select></span></label>
+      <label class="calculator-field">Segunda constante de integração<span class="calculator-control"><input type="number" data-key="c2" value="20" step="any" required><select aria-label="Unidade da constante"><option value="1">m</option><option value="0.01">cm</option><option value="0.001" selected>mm</option></select></span></label>
+      <label class="calculator-field">Parâmetro de onda<span class="calculator-control"><input type="number" data-key="lambda" value="1.57" step="any" required><select aria-label="Unidade do parâmetro"><option value="1" selected>m⁻¹</option><option value="100">cm⁻¹</option><option value="1000">mm⁻¹</option></select></span></label>
+      <label class="calculator-field">Posição ao longo da coluna<span class="calculator-control"><input type="number" data-key="position" value="0.5" step="any" required><select aria-label="Unidade da posição"><option value="1" selected>m</option><option value="0.01">cm</option><option value="0.001">mm</option></select></span></label>
+    </div><div class="calculator-actions"><button type="button" aria-label="Calcular">=</button><label class="calculator-output-unit">Unidade do resultado<select data-output-unit aria-label="Unidade do resultado"><option value="1">m</option><option value="0.01">cm</option><option value="0.001" selected>mm</option></select></label></div><div class="calculator-result-card"><output class="calculator-result" aria-label="Valor calculado" aria-live="polite"></output></div></form></div>
+    <h3 id="condicoes">Condições de contorno</h3>
+    <p>Os apoios permitem rotação e impedem o deslocamento lateral nas extremidades. Em <strong>x = 0</strong>, temos sen(0) = 0 e cos(0) = 1. Assim, y(0) = C₁ = 0.</p>
+    <p>Em <strong>x = L</strong>, a condição vira C₂ sen(λL) = 0. Para a coluna apresentar deflexão, usamos C₂ ≠ 0. Logo, sen(λL) precisa ser zero, o que acontece quando λL = kπ, com k = 1, 2, 3, … para P positiva.</p>
+    <p>Substituindo λ = kπ/L em P = EIλ², obtemos a carga teórica associada a cada modo.</p>
+    <div class="formula">P<sub>k</sub> = <span class="frac"><span>k² π² E I</span><span>L²</span></span></div>
+    <div class="calculator"><h4>Calcular carga para o modo k</h4><form data-calc="mode-load"><div class="calculator-fields">
+      <label class="calculator-field">Número do modo<span class="calculator-control"><input type="number" data-key="mode" value="1" min="0" step="1" required></span></label>
+      <label class="calculator-field">Módulo de elasticidade<span class="calculator-control"><input type="number" data-key="elasticity" value="250" step="any" required><select aria-label="Unidade do módulo de elasticidade"><option value="1">Pa</option><option value="1000">kPa</option><option value="1000000">MPa</option><option value="1000000000" selected>GPa</option></select></span></label>
+      <label class="calculator-field">Momento de inércia<span class="calculator-control"><input type="number" data-key="inertia" value="1.541e-7" step="any" required><select aria-label="Unidade do momento de inércia"><option value="1" selected>m⁴</option><option value="0.00000001">cm⁴</option><option value="0.000000000001">mm⁴</option></select></span></label>
+      <label class="calculator-field">Comprimento<span class="calculator-control"><input type="number" data-key="length" value="0.65" step="any" required><select aria-label="Unidade do comprimento"><option value="1" selected>m</option><option value="0.01">cm</option><option value="0.001">mm</option></select></span></label>
+    </div><div class="calculator-actions"><button type="button" aria-label="Calcular">=</button><label class="calculator-output-unit">Unidade do resultado<select data-output-unit aria-label="Unidade do resultado"><option value="1">N</option><option value="1000" selected>kN</option><option value="1000000">MN</option></select></label></div><div class="calculator-result-card"><output class="calculator-result" aria-label="Valor calculado" aria-live="polite"></output></div></form></div>
+    <table><thead><tr><th scope="col">Modo k</th><th scope="col">Carga teórica</th><th scope="col">Interpretação</th></tr></thead>
+      <tbody id="tb"></tbody></table>
+  </article>
+  <div class="card lesson" id="modos"><h2>Modos de flambagem</h2>
+    <p>O modo fundamental (k = 1) tem uma meia-onda, com deflexão máxima no meio da coluna. Os modos k = 2 e k = 3 têm duas e três meias-ondas. O gráfico usa amplitude normalizada para comparar as formas.</p>
+    <canvas id="cv" aria-label="Gráfico dos modos de flambagem para k igual a 1, 2 e 3"></canvas>
+    <div class="chart-actions" id="chart-actions" hidden><button type="button" class="btn" id="replay-chart">Repetir animação do gráfico</button></div>
+    <p class="legend"><b class="mode-one">Vermelho:</b> k = 1 (carga crítica) · <b class="mode-two">Azul-marinho:</b> k = 2 · <b class="mode-three">Azul claro:</b> k = 3</p>
+  </div>
+</section>
+
+<section class="page" id="resultados">
+  <div class="card"><h2>Resultados</h2><p class="sub">Comparação e síntese dos resultados obtidos</p>
+    <div class="grid result-cards">
+      <div class="box"><h3>Mecânica</h3><p>Carga crítica de Euler</p><div class="res" id="r-P"></div><p class="result-caption">Aço A36, tubo Ø50/Ø42 mm, L = 650 mm</p></div>
+      <div class="box"><h3>Equações diferenciais ordinárias</h3><p>Modo fundamental (k = 1)</p><div class="res">P = π²EI/L²</div><p class="result-caption">Carga teórica obtida da equação diferencial</p><div class="calculator"><h4>Calcular carga crítica de Euler</h4><form data-calc="euler"><div class="calculator-fields">
+        <label class="calculator-field">Módulo de elasticidade<span class="calculator-control"><input type="number" data-key="elasticity" value="250" step="any" required><select aria-label="Unidade do módulo de elasticidade"><option value="1">Pa</option><option value="1000">kPa</option><option value="1000000">MPa</option><option value="1000000000" selected>GPa</option></select></span></label>
+        <label class="calculator-field">Momento de inércia<span class="calculator-control"><input type="number" data-key="inertia" value="1.541e-7" step="any" required><select aria-label="Unidade do momento de inércia"><option value="1" selected>m⁴</option><option value="0.00000001">cm⁴</option><option value="0.000000000001">mm⁴</option></select></span></label>
+        <label class="calculator-field">Comprimento<span class="calculator-control"><input type="number" data-key="length" value="0.65" step="any" required><select aria-label="Unidade do comprimento"><option value="1" selected>m</option><option value="0.01">cm</option><option value="0.001">mm</option></select></span></label>
+      </div><div class="calculator-actions"><button type="button" aria-label="Calcular">=</button><label class="calculator-output-unit">Unidade do resultado<select data-output-unit aria-label="Unidade do resultado"><option value="1">N</option><option value="1000" selected>kN</option><option value="1000000">MN</option></select></label></div><div class="calculator-result-card"><output class="calculator-result" aria-label="Valor calculado" aria-live="polite"></output></div></form></div></div>
+    </div>
+  </div>
+  <div class="card lesson"><h2>Comparação e discussão</h2>
+    <p>A solução da EDO com as condições de contorno y(0) = y(L) = 0 reproduz exatamente a fórmula de Euler usada na Mecânica: o primeiro valor de k que produz deflexão (k = 1) fornece a carga crítica, e os modos seguintes (k = 2, 3) exigem 4 e 9 vezes essa carga.</p>
+    <div class="grid discussion-grid">
+      <div class="box"><h3>Tensão associada</h3><p id="r-s"></p></div>
+      <div class="box"><h3>Esbeltez</h3><p id="r-l"></p></div>
+    </div>
+    <div class="note" id="r-n"></div>
+  </div>
+</section>
+
+<section class="page" id="fixacao">
+  <div class="card"><h2>Fixação do conteúdo</h2><p class="sub">Participe: responda às perguntas durante a apresentação.</p>
+    <div class="prog"><i id="q-bar"></i></div>
+    <div id="quiz"></div>
+  </div>
+  <div class="card"><h3>Participe pelo celular</h3>
+    <div class="phone">Abra esta página no celular e toque em Fixação no menu.</div>
+  </div>
+</section>
+</div>
+</div>
+
+<section class="page" id="sobre">
+  <div class="card"><h2>Sobre o projeto</h2><p class="sub">Objetivos, metodologia, ferramentas e integrantes</p>
+    <div class="grid grid-three">
+      <div class="box"><h3>Objetivos</h3><ul><li>Integrar os conhecimentos de Mecânica e EDO.</li><li>Determinar a carga crítica de uma coluna a partir de dados experimentais.</li><li>Apresentar os resultados em ambiente Web.</li></ul></div>
+      <div class="box"><h3>Metodologia</h3><ul><li>Ensaio de tração no laboratório virtual Algetec.</li><li>Montagem da treliça, equilíbrio e método dos nós.</li><li>Dedução da equação da deflexão e solução da EDO.</li><li>Cálculo do momento de inércia e da carga crítica.</li><li>Desenvolvimento do site com HTML, CSS e JavaScript.</li></ul></div>
+      <div class="box"><h3>Ferramentas</h3><ul><li>Laboratório virtual Algetec</li><li>HTML5, CSS3 e JavaScript</li><li>Canvas para os gráficos</li></ul></div>
+    </div>
+  </div>
+  <div class="card"><h3>Integrantes do Grupo 1</h3>
+    <div class="team">
+      <div><span>IO</span>Isabela Carolina A. Oliveira</div>
+      <div><span>RV</span>Rafaella Guimarães Venturini</div>
+      <div><span>GC</span>Guilherme Rafael Schumann Carvalho</div>
+      <div><span>GM</span>Gabriella Egídio Junqueira de Miranda</div>
+    </div>
+  </div>
+  <div class="card code-card"><h3>Como construímos o site</h3>
+    <p class="sub">Veja o protótipo e navegue pelos trechos de código usados no projeto.</p>
+    <div class="project-code-layout">
+      <figure class="prototype-frame">
+        <img class="prototype-image" src="imagens/wireframe-projeto.jpeg" width="1600" height="1200" loading="lazy" alt="Wireframe desenhado à mão para o site do Projeto Integrador 4, com esboços das páginas, índice, fórmulas e identificação dos integrantes do Grupo 1.">
+        <figcaption>Wireframe inicial do site, elaborado pelo Grupo 1.</figcaption>
+      </figure>
+      <div class="code-viewer">
+        <div class="code-tabs" aria-label="Linguagens do projeto">
+          <button type="button" class="code-tab active" data-code-tab="html" aria-pressed="true">HTML</button>
+          <button type="button" class="code-tab" data-code-tab="css" aria-pressed="false">CSS</button>
+          <button type="button" class="code-tab" data-code-tab="js" aria-pressed="false">JavaScript</button>
+        </div>
+        <p class="code-description" data-code-description="html">O HTML organiza os campos, identifica os valores e cria o botão e o espaço de resposta.</p>
+        <p class="code-description" data-code-description="css" hidden>O CSS padroniza o tamanho, as bordas e as cores dos campos da calculadora.</p>
+        <p class="code-description" data-code-description="js" hidden>A função JavaScript recebe os valores dos campos e calcula a tensão dividindo a força pela área.</p>
+        <div class="code-panel" data-code-panel="html">
+          <h4>Campos da calculadora</h4>
+          <pre><code>&lt;form data-calc="stress"&gt;
+  &lt;label&gt;Força (N)
+    &lt;input type="number" data-key="force"&gt;
+  &lt;/label&gt;
+  &lt;label&gt;Área (mm²)
+    &lt;input type="number" data-key="area"&gt;
+  &lt;/label&gt;
+  &lt;button type="button"&gt;=&lt;/button&gt;
+  &lt;output class="calculator-result"&gt;&lt;/output&gt;
+&lt;/form&gt;</code></pre>
+        </div>
+        <div class="code-panel" data-code-panel="css" hidden>
+          <h4>Aparência dos campos</h4>
+        <pre><code>.calculator input,
+.calculator select {
+  width: 100%;
+  height: 40px;
+  padding: 8px;
+  border: 1px solid #b8c6d8;
+  border-radius: 6px;
+  background: #fff;
+  color: #142D4C;
+}
+
+.calculator-result-card {
+  padding: 8px 12px;
+  border: 1px solid #b8c6d8;
+  background: #fff;
+}</code></pre>
+        </div>
+        <div class="code-panel" data-code-panel="js" hidden>
+          <h4>Função calculadora</h4>
+        <pre><code>function calcular(tipo, valores) {
+  if (tipo === 'force') return valores.pressure * valores.area;
+  if (tipo === 'stress') return valores.force / valores.area;
+  if (tipo === 'strain') return valores.delta / valores.length;
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><div class="container footer-inner"><span>© 2026 – Projeto Integrador 4 – UNIFEI</span><span>BCTEC 019 – Computação em Nuvem e Desenvolvimento Web</span></div></footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
